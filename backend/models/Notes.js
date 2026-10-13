@@ -3,7 +3,6 @@ const {Schema} = mongoose;
 
 const NotesSchema = new Schema({
     user: {
-        type: String,
         type: mongoose.Schema.Types.ObjectId,
         ref: 'user',
         required: true
