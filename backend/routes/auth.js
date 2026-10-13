@@ -4,9 +4,11 @@ const User = require('../models/User');
 const { body, validationResult } = require('express-validator');
 const bcrypt = require('bcryptjs');
 var jwt = require('jsonwebtoken');
+const fetchuser = require('../middleware/fetchuser');
 
 const JWT_SECRET = process.env.JWT_SECRET;
 
+//Route 1: Create User
 router.post(
     '/createuser',
     [
@@ -62,7 +64,7 @@ router.post(
 
 
 
-//User authentication 
+//Route 2: User authentication 
 
 router.post(
     '/login',
@@ -109,5 +111,18 @@ router.post(
         }
     }
 );
+
+//Route 3: Get loggedin User details
+router.post('/getuser', fetchuser, async (req, res) => {
+        try {
+            const userId = req.user.id;
+            const user = await User.findById(userId).select("-password");
+            res.send(user);
+        } catch (error) {
+            console.error(error.message);
+            res.status(500).send("Server Error");
+        }
+    })
+
 
 module.exports = router;
