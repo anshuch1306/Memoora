@@ -1,171 +1,164 @@
-Memoora is a cloud-based notes application designed to help users create, manage, and organize their notes securely. It is being developed using the MERN stack.
+# Memoora 🌸
 
-GitHub Repository: https://github.com/anshuch1306/Memoora
+**Your personal space for notes and ideas.**
 
-🚀 Features Implemented
+Memoora is a full-stack MERN notes application that lets users create an account, securely log in, and manage their personal notes. It combines essential note-taking functionality with a soft, pastel-inspired interface.
 
-User Registration: Create an account using name, username, email, and password.
+## ✨ Features
 
-Password Hashing: Secure password storage using bcryptjs.
+- **User Authentication** — Register and log in using email and password.
+- **JWT Authentication** — Protect user-specific routes and API requests.
+- **Create Notes** — Add notes with a title, description, and tag.
+- **View Notes** — Fetch notes belonging to the logged-in user.
+- **Edit Notes** — Update existing notes.
+- **Delete Notes** — Remove notes you no longer need.
+- **MongoDB Storage** — Store user accounts and notes in a database.
+- **Password Visibility** — Show or hide passwords on the login and signup pages.
+- **Pastel UI** — A clean interface with soft colors and a scrapbook-inspired direction.
 
-User Login: Authenticate users using their email and password.
+## 🛠️ Tech Stack
 
-JWT Token Generation: Generate JSON Web Tokens after successful registration and login.
+| Technology | Purpose |
+|---|---|
+| React | Frontend user interface |
+| Vite | Frontend development server and build tool |
+| Bootstrap & CSS | Styling and responsive layout |
+| Node.js | JavaScript runtime |
+| Express.js | Backend API |
+| MongoDB | Database |
+| Mongoose | MongoDB object modeling |
+| JSON Web Tokens (JWT) | Authentication |
+| Axios | HTTP requests |
 
-Input Validation: Validate incoming data using express-validator.
+## 📁 Project Structure
 
-Duplicate Account Handling: Prevent duplicate usernames and email addresses.
-
-🛠️ Tech Stack
-
-Backend
-
-Node.js
-
-Express.js
-
-MongoDB
-
-Mongoose
-
-bcryptjs
-
-JSON Web Token (jsonwebtoken)
-
-express-validator
-
-dotenv
-
-Frontend
-
-React
-
-Vite
-
-The frontend is currently under development.
-
-📁 Project Structure
-
+```text
 Memoora/
 ├── backend/
-│   ├── models/
+│   ├── middleware/
+│   │   └── fetchuser.js
 │   ├── routes/
-│   ├── db.js
+│   │   ├── auth.js
+│   │   └── notes.js
 │   ├── index.js
 │   └── package.json
-├── public/
 ├── src/
+│   ├── components/
+│   ├── contextapi/
+│   ├── pages/
+│   ├── App.jsx
+│   ├── App.css
+│   └── index.css
 ├── index.html
 ├── package.json
 └── README.md
+```
 
-⚙️ Getting Started
+## 🚀 Getting Started
 
-Prerequisites
+### Prerequisites
 
-Node.js and npm
+Make sure you have installed:
 
-MongoDB Community Server
+- [Node.js](https://nodejs.org/)
+- [MongoDB Community Server](https://www.mongodb.com/try/download/community) or a MongoDB Atlas database
+- [Git](https://git-scm.com/)
 
-Git
+### 1. Clone the repository
 
-1. Clone the repository
-
+```bash
 git clone https://github.com/anshuch1306/Memoora.git
 cd Memoora
+```
 
-2. Install backend dependencies
+### 2. Set up the backend
 
+```bash
 cd backend
 npm install
+```
 
-3. Configure environment variables
+Configure your backend environment variables in a `.env` file. Use the variable names expected by your backend code for your MongoDB connection string and JWT secret.
 
-Create a .env file inside the backend directory:
+Example:
 
-MONGO_URI=mongodb://127.0.0.1:27017/memoora
-JWT_SECRET=your_long_random_secret
+```env
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_secret_key
+```
 
-Replace the example JWT secret with a strong, randomly generated secret. Never upload your .env file to GitHub.
+Keep `.env` private and never commit real credentials to GitHub.
 
-Make sure your db.js uses process.env.MONGO_URI for the MongoDB connection.
+Start the backend using the script configured in `backend/package.json`. If you use Nodemon directly, run:
 
-4. Start the backend
-
-From the backend directory, run:
-
+```bash
 npx nodemon index.js
+```
 
-The backend runs at http://localhost:3000.
+The backend runs on `http://localhost:3000` if configured with that port.
 
-5. Test the API
+### 3. Set up the frontend
 
-You can test the endpoints using Thunder Client.
+Open a second terminal:
 
-Method
+```bash
+cd C:\Practice\Memoora
+npm install
+npm run dev
+```
 
-Endpoint
+Open the local URL displayed by Vite, usually `http://localhost:5173`.
 
-Purpose
+## 🔌 API Endpoints
 
-POST
+Base URL: `http://localhost:3000/api`
 
-/api/auth/createuser
+### Authentication
 
-Register a new user
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/auth/createuser` | Register a new user |
+| POST | `/auth/login` | Log in an existing user |
 
-POST
+### Notes
 
-/api/auth/login
+Protected endpoints require the JWT in the `auth-token` request header.
 
-Log in an existing user
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/notes/fetchnotes` | Fetch the logged-in user's notes |
+| POST | `/notes/addnote` | Create a note |
+| PUT | `/notes/updatenote/:id` | Update a note |
+| DELETE | `/notes/deletenote/:id` | Delete a note |
 
-Send the required fields in a JSON request body.
+## 🔐 Security
 
-🗺️ Development Roadmap
+- Authentication using JSON Web Tokens.
+- Protected note operations.
+- User-specific note retrieval.
+- Ownership checks for note updates and deletions.
+- Environment variables for sensitive configuration.
 
-Initialize the backend
+## 🗺️ Future Improvements
 
-Connect MongoDB using Mongoose
+- Search, filtering, and sorting for notes.
+- Pinning and organizing notes with tags.
+- Calendar and daily planner.
+- Rich-text editing and scrapbook-style moodboards.
+- Custom themes, stickers, and paper styles.
+- AI-powered note summaries and title suggestions.
+- Deployment for public access.
 
-Create the user model
+## 🎯 Project Goal
 
-Implement user registration
+Memoora aims to grow into a personal productivity workspace where users can organize notes, tasks, plans, and ideas in one place.
 
-Hash passwords using bcryptjs
+## 👩‍💻 Author
 
-Implement login and JWT generation
+**Anshu**
 
-Add JWT verification middleware
+GitHub: [@anshuch1306](https://github.com/anshuch1306)
 
-Implement note creation and retrieval
+---
 
-Implement note updating and deletion
-
-Ensure users can access only their own notes
-
-Build the React frontend
-
-Connect frontend and backend
-
-Deploy the application
-
-🔒 Security
-
-Passwords are hashed before being stored.
-
-JWT secrets are configured using environment variables.
-
-.env and node_modules should be excluded from Git.
-
-Protected routes and user-specific note authorization are planned.
-
-📌 Project Status
-
-In Development
-
-The authentication APIs are implemented. Notes management and frontend development are upcoming milestones.
-
-👨‍💻 Author
-
-Developed by anshuch1306.
+*Built with React, Node.js, Express, and MongoDB.*
